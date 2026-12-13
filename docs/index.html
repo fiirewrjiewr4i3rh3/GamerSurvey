@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GamerSurvey — кликабельный прототип</title>
+  <style>
+    :root {color-scheme: dark; --bg:#101522; --panel:#1c2536; --input:#26344a; --text:#f2f4f8; --muted:#b6c2d5; --accent:#86e6ca;}
+    * {box-sizing:border-box}
+    body {margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Segoe UI",sans-serif}
+    [hidden] {display:none!important}
+    header {background:var(--panel); border-bottom:1px solid #324057}
+    nav, main {width:min(100% - 36px, 680px); margin:auto}
+    nav {display:flex; align-items:center; gap:14px; min-height:56px}
+    main {padding:24px 0 42px}
+    .brand {font-weight:700; color:var(--accent); margin:0 0 16px}
+    h1 {font-size:clamp(30px,5vw,38px); line-height:1.1; margin:0 0 12px}
+    h2, legend {font-size:19px; font-weight:700; line-height:1.3; margin:0 0 8px}
+    p {margin:0 0 12px}
+    p:last-child {margin-bottom:0}
+    .card, fieldset {background:var(--panel); border:0; border-radius:12px; padding:18px; min-width:0}
+    .hero img, .form-image {display:block; width:100%; height:182px; padding:16px; background:var(--accent); border-radius:12px; object-fit:contain; margin:0 auto 14px}
+    .form-image {height:124px; width:174px; padding:12px}
+    .muted {color:var(--muted)}
+    .note {margin-top:16px}
+    form, .games, .actions {display:grid; gap:12px}
+    .fields {display:grid; grid-template-columns:minmax(96px, 120px) minmax(0, 1fr); align-items:center; gap:10px}
+    fieldset {margin:0}
+    label.choice {display:flex; align-items:flex-start; gap:8px; margin:7px 0}
+    input, select, textarea, button {font:inherit}
+    input, select, textarea {accent-color:var(--accent)}
+    input:not([type="checkbox"],[type="radio"],[type="range"]), select, textarea {width:100%; min-width:0; padding:8px; background:var(--input); color:var(--text); border:1px solid #52627b; border-radius:7px}
+    textarea {resize:vertical; min-height:90px}
+    input[type="range"] {width:100%; margin:8px 0 0}
+    button {border:0; border-radius:8px; padding:10px 16px; background:var(--accent); color:var(--bg); font-weight:700; cursor:pointer}
+    button.secondary {background:var(--panel); color:var(--text)}
+    nav button {padding:4px 9px; background:var(--input); color:var(--text)}
+    button:hover {filter:brightness(1.1)}
+    :focus-visible {outline:2px solid #e7f2ff; outline-offset:3px}
+    .error {padding:9px 12px; border-left:3px solid #ffc2c0; color:#ffc2c0}
+    .result-block {margin:18px 0}
+    .answers {margin:0; display:grid; grid-template-columns:minmax(110px,1fr) 2fr; gap:6px 14px}
+    .answers dt {color:var(--muted)}
+    .answers dd {margin:0; overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<header><nav aria-label="Навигация приложения"><button id="back" type="button" aria-label="Назад" hidden>←</button><span id="route">Главная</span></nav></header>
+<main>
+  <section id="home">
+    <p class="brand">GamerSurvey</p>
+    <div class="card hero">
+      <img src="gamepad.png" alt="Геймпад">
+      <h1 tabindex="-1">Подбери игру под свой вкус</h1>
+      <p>Заполни анкету, выбери платформу и любимый жанр. Мы покажем подходящие игры из учебного каталога.</p>
+      <button id="start" type="button">Начать анкету</button>
+    </div>
+    <p class="note muted">Каталог вымышленный. Подбор работает без интернета.</p>
+  </section>
+  <section id="survey" hidden>
+    <h1 tabindex="-1">Анкета геймера</h1>
+    <p class="muted">Никнейм, email, платформа и жанр обязательны.</p>
+    <img class="form-image" src="gamepad.png" alt="">
+    <form id="questionnaire" novalidate>
+      <div class="card fields">
+        <label for="nickname">Никнейм</label><input id="nickname" name="nickname" placeholder="Введите ваш никнейм" maxlength="30" required>
+        <label for="email">Email</label><input id="email" name="email" type="email" placeholder="player@example.test" maxlength="50" required>
+        <label for="birth">Дата рождения</label><input id="birth" name="birth" type="date" value="2000-01-15" min="1950-01-01" max="2015-12-31">
+      </div>
+      <fieldset class="card">
+        <legend>Основная платформа</legend>
+        <label class="choice"><input name="platform" type="radio" value="PC" required> PC</label>
+        <label class="choice"><input name="platform" type="radio" value="Консоль"> Консоль (PlayStation / Xbox)</label>
+        <label class="choice"><input name="platform" type="radio" value="Мобильное устройство"> Мобильное устройство</label>
+      </fieldset>
+      <div class="card">
+        <h2><label for="genre">Любимый жанр</label></h2>
+        <select id="genre" name="genre" required>
+          <option value="">Выберите жанр</option>
+          <option>RPG</option><option>Шутер (FPS/TPS)</option><option>Стратегия</option>
+          <option>Спортивные</option><option>Хоррор</option><option>Песочница</option><option>Гонки</option>
+        </select>
+      </div>
+      <div class="card">
+        <h2><label for="hours">Часов в день за играми</label></h2>
+        <output id="hoursValue" for="hours">3,0 ч.</output>
+        <input id="hours" name="hours" type="range" min="0" max="16" value="3" step="0.1">
+      </div>
+      <fieldset class="card">
+        <legend>Дополнительно</legend>
+        <label class="choice"><input name="multiplayer" type="checkbox"> Играю в мультиплеер</label>
+        <label class="choice"><input name="streaming" type="checkbox"> Стримлю на Twitch / YouTube</label>
+        <label class="choice"><input name="notifications" type="checkbox" role="switch" checked> Получать уведомления о новинках</label>
+      </fieldset>
+      <div class="card">
+        <h2><label for="comment">О чём мечтаешь в игровом мире?</label></h2>
+        <textarea id="comment" name="comment" maxlength="500" placeholder="Напишите ваши мысли, пожелания, любимые игры..."></textarea>
+      </div>
+      <p class="error" id="feedback" role="alert" hidden></p>
+      <button type="submit">Показать результат</button>
+      <button type="reset" class="secondary">Очистить</button>
+    </form>
+  </section>
+  <section id="result" hidden>
+    <p class="brand">GamerSurvey</p>
+    <h1 tabindex="-1">Результат анкеты</h1>
+    <div class="result-block">
+      <h2>Подходящие игры</h2>
+      <div id="games" class="games"></div>
+      <p id="empty" class="muted" hidden>В учебном каталоге нет игр с такой платформой и жанром. Вернись к анкете и попробуй другой вариант.</p>
+    </div>
+    <div class="card result-block"><h2>Твои ответы</h2><dl id="answers" class="answers"></dl></div>
+    <div class="actions">
+      <button type="button" class="secondary" id="edit">Вернуться к анкете</button>
+      <button type="button" id="restart">Начать заново</button>
+    </div>
+  </section>
+</main>
+<script>
+  const catalog = [
+    ['Архив Эха', 'PC', 'RPG', 'Исследуй заброшенный город и собирай воспоминания его жителей.'],
+    ['Лес за маяком', 'PC', 'RPG', 'Собери команду и пройди сюжетное приключение у северного моря.'],
+    ['Сигнал с орбиты', 'PC', 'Шутер (FPS/TPS)', 'Зачищай станции и защищай грузовые корабли в космосе.'],
+    ['Северный рубеж', 'PC', 'Стратегия', 'Строй поселение и распределяй ресурсы перед зимой.'],
+    ['Дороги Полюса', 'Консоль', 'Гонки', 'Гонки на время по заснеженным горным трассам.'],
+    ['Тихий этаж', 'Консоль', 'Хоррор', 'Найди выход из гостиницы, пока в коридорах гаснет свет.'],
+    ['Кубковый сезон', 'Консоль', 'Спортивные', 'Собери команду и сыграй серию матчей за кубок.'],
+    ['Крошечная колония', 'Мобильное устройство', 'Песочница', 'Обустраивай остров небольшими постройками и садами.'],
+    ['Карманный фронтир', 'Мобильное устройство', 'Стратегия', 'Планируй короткие походы и укрепляй город между боями.']
+  ];
+  const byId = id => document.getElementById(id);
+  const form = byId('questionnaire');
+  const feedback = byId('feedback');
+  const pages = {home:'Главная', survey:'Анкета геймера', result:'Результат'};
+  let current = 'home';
+  const number = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1, maximumFractionDigits:1});
+  const node = (tag, text, className) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+  function show(page) {
+    for (const name of Object.keys(pages)) byId(name).hidden = name !== page;
+    current = page;
+    byId('route').textContent = pages[page];
+    byId('back').hidden = page === 'home';
+    byId(page).querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+  function startFresh() {
+    form.reset();
+    show('home');
+  }
+  const updateHours = () => { byId('hoursValue').textContent = number.format(byId('hours').value) + ' ч.'; };
+  byId('hours').addEventListener('input', updateHours);
+  form.addEventListener('reset', () => {
+    feedback.hidden = true;
+    requestAnimationFrame(updateHours);
+  });
+  byId('start').addEventListener('click', () => { form.reset(); show('survey'); });
+  byId('edit').addEventListener('click', () => show('survey'));
+  byId('restart').addEventListener('click', startFresh);
+  byId('back').addEventListener('click', () => current === 'result' ? show('survey') : startFresh());
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const nickname = values.get('nickname').trim();
+    const email = values.get('email').trim();
+    const platform = values.get('platform');
+    const genre = values.get('genre');
+    if (!nickname || !email || !platform || !genre || !byId('birth').validity.valid) {
+      feedback.textContent = !byId('birth').validity.valid
+        ? 'Выбери дату рождения с 1950 по 2015 год.'
+        : 'Введи никнейм и email, выбери платформу и жанр.';
+      feedback.hidden = false;
+      return;
+    }
+    feedback.hidden = true;
+
+    const games = catalog.filter(game => game[1] === platform && game[2] === genre);
+    byId('games').replaceChildren(...games.map(([title, , , description]) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.append(node('h2', title), node('p', description, 'muted'));
+      return card;
+    }));
+    byId('empty').hidden = games.length > 0;
+    const yesNo = name => values.has(name) ? 'Да' : 'Нет';
+    const pairs = [
+      ['Никнейм', nickname], ['Email', email],
+      ['Дата рождения', values.get('birth')?.split('-').reverse().join('.') || '—'],
+      ['Платформа', platform], ['Любимый жанр', genre], ['Часов в день', number.format(values.get('hours'))],
+      ['Мультиплеер', yesNo('multiplayer')], ['Стриминг', yesNo('streaming')],
+      ['Уведомления', yesNo('notifications')], ['Комментарий', values.get('comment').trim() || '—']
+    ];
+    byId('answers').replaceChildren(...pairs.flatMap(([label, value]) => [node('dt', label), node('dd', value)]));
+    show('result');
+  });
+</script>
+</body>
+</html>
