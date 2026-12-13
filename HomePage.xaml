@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GamerSurvey.HomePage" Title="Главная">
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="18" MaximumWidthRequest="680" HorizontalOptions="Center">
+            <Label Text="GamerSurvey" Style="{StaticResource Brand}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="18">
+                    <Border BackgroundColor="{StaticResource Accent}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12" Padding="16">
+                        <Image Source="gamepad.png" Aspect="AspectFit" HeightRequest="150" />
+                    </Border>
+                    <Label Text="Подбери игру под свой вкус" Style="{StaticResource Heading}" />
+                    <Label Text="Заполни анкету, выбери платформу и любимый жанр. Мы покажем подходящие игры из учебного каталога." />
+                    <Button x:Name="startButton" Text="Начать анкету" Clicked="OnStartClicked" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Каталог вымышленный. Подбор работает без интернета." Style="{StaticResource Muted}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

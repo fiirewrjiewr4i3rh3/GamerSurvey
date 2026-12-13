@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:GamerSurvey"
+             x:Class="GamerSurvey.ResultPage" Title="Результат">
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="16" MaximumWidthRequest="680" HorizontalOptions="Center">
+            <Label Text="GamerSurvey" Style="{StaticResource Brand}" />
+            <Label Text="Результат анкеты" Style="{StaticResource Heading}" />
+            <Label Text="Подходящие игры" Style="{StaticResource SectionHeading}" />
+            <Label x:Name="emptyMessage" IsVisible="False" Style="{StaticResource Muted}"
+                   Text="В учебном каталоге нет игр с такой платформой и жанром. Вернись к анкете и попробуй другой вариант." />
+            <VerticalStackLayout x:Name="gameList" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:DemoGame">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Title}" Style="{StaticResource SectionHeading}" />
+                                <Label Text="{Binding Description}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Твои ответы" Style="{StaticResource SectionHeading}" />
+                    <Label x:Name="summaryLabel" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+            <Button x:Name="editButton" Text="Вернуться к анкете" Clicked="OnEditClicked"
+                    Style="{StaticResource SecondaryButton}" />
+            <Button x:Name="restartButton" Text="Начать заново" Clicked="OnRestartClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
